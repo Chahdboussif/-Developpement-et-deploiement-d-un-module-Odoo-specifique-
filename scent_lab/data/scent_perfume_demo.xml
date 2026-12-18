@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="perfume_rose_noire" model="scent.perfume">
+        <field name="name">Rose Noire</field>
+        <field name="reference">PRF-001</field>
+        <field name="family">floral</field>
+        <field name="description">Rose de Damas, patchouli et vanille. Un floral sombre et envoûtant.</field>
+    </record>
+    <record id="perfume_oud_royal" model="scent.perfume">
+        <field name="name">Oud Royal</field>
+        <field name="reference">PRF-002</field>
+        <field name="family">oriental</field>
+        <field name="description">Oud, ambre et safran. Un parfum oriental riche et profond.</field>
+    </record>
+    <record id="perfume_cedre_atlas" model="scent.perfume">
+        <field name="name">Cèdre de l'Atlas</field>
+        <field name="reference">PRF-003</field>
+        <field name="family">woody</field>
+        <field name="description">Cèdre, vétiver et musc blanc. Un boisé élégant inspiré de l'Atlas.</field>
+    </record>
+    <record id="perfume_citrus_marin" model="scent.perfume">
+        <field name="name">Citrus Marin</field>
+        <field name="reference">PRF-004</field>
+        <field name="family">fresh</field>
+        <field name="description">Bergamote, citron et notes marines. Frais et léger pour l'été.</field>
+    </record>
+    <record id="perfume_vanille_gourmande" model="scent.perfume">
+        <field name="name">Vanille Gourmande</field>
+        <field name="reference">PRF-005</field>
+        <field name="family">gourmand</field>
+        <field name="description">Vanille de Madagascar, caramel et fève tonka. Doux et réconfortant.</field>
+    </record>
+</odoo>
