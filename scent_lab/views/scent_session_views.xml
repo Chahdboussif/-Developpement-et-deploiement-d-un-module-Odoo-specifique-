@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_scent_session_list" model="ir.ui.view">
+        <field name="name">scent.session.list</field>
+        <field name="model">scent.session</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="perfume_id"/>
+                <field name="date"/>
+                <field name="responsible_id"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'in_progress'"
+                       decoration-success="state == 'done'"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_scent_session_form" model="ir.ui.view">
+        <field name="name">scent.session.form</field>
+        <field name="model">scent.session</field>
+        <field name="arch" type="xml">
+            <form string="Séance olfactive">
+                <header>
+                    <button name="action_start" type="object" string="Démarrer"
+                            class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_done" type="object" string="Terminer"
+                            class="btn-primary" invisible="state != 'in_progress'"/>
+                    <button name="action_reset_draft" type="object"
+                            string="Remettre en brouillon" invisible="state == 'draft'"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,in_progress,done" readonly="1"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="Ex. Test Rose Noire"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="perfume_id"/>
+                            <field name="date"/>
+                        </group>
+                        <group>
+                            <field name="responsible_id"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_scent_session_search" model="ir.ui.view">
+        <field name="name">scent.session.search</field>
+        <field name="model">scent.session</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="perfume_id"/>
+                <field name="responsible_id"/>
+                <filter name="draft" string="Brouillon" domain="[('state', '=', 'draft')]"/>
+                <filter name="in_progress" string="En cours" domain="[('state', '=', 'in_progress')]"/>
+                <filter name="done" string="Terminé" domain="[('state', '=', 'done')]"/>
+                <separator/>
+                <filter name="group_perfume" string="Parfum" context="{'group_by': 'perfume_id'}"/>
+                <filter name="group_state" string="État" context="{'group_by': 'state'}"/>
+            </search>
+        </field>
+    </record>
+    <record id="action_scent_session" model="ir.actions.act_window">
+        <field name="name">Séances</field>
+        <field name="res_model">scent.session</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_scent_session_search"/>
+    </record>
+    <menuitem id="menu_scent_session" name="Séances" parent="menu_scent_root"
+              action="action_scent_session" sequence="20"/>
+</odoo>
