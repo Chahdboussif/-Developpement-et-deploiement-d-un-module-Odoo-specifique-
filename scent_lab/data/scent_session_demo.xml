@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="session_rose_noire" model="scent.session">
+        <field name="name">Test olfactif - Rose Noire</field>
+        <field name="perfume_id" ref="perfume_rose_noire"/>
+        <field name="responsible_id" ref="base.user_admin"/>
+    </record>
+    <record id="session_oud_royal" model="scent.session">
+        <field name="name">Test olfactif - Oud Royal</field>
+        <field name="perfume_id" ref="perfume_oud_royal"/>
+        <field name="responsible_id" ref="base.user_admin"/>
+    </record>
+</odoo>
