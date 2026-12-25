@@ -8,6 +8,7 @@
         'security/ir.model.access.csv',
         'views/scent_perfume_views.xml',
         'views/scent_session_views.xml',
+        'views/scent_evaluation_views.xml',
         'data/scent_perfume_demo.xml',
         'data/scent_session_demo.xml',
     ],

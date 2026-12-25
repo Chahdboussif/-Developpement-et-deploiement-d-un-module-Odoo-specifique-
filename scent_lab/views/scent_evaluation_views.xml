@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_scent_evaluation_list" model="ir.ui.view">
+        <field name="name">scent.evaluation.list</field>
+        <field name="model">scent.evaluation</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="session_id"/>
+                <field name="evaluator_id"/>
+                <field name="intensity"/>
+                <field name="longevity"/>
+                <field name="balance"/>
+                <field name="average"/>
+                <field name="decision" widget="badge"
+                       decoration-success="decision == 'validated'"
+                       decoration-warning="decision == 'to_improve'"
+                       decoration-danger="decision == 'rejected'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_scent_evaluation_form" model="ir.ui.view">
+        <field name="name">scent.evaluation.form</field>
+        <field name="model">scent.evaluation</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="session_id"/>
+                            <field name="evaluator_id"/>
+                        </group>
+                        <group>
+                            <field name="average"/>
+                            <field name="decision"/>
+                        </group>
+                    </group>
+                    <group string="Notes (de 1 à 5)">
+                        <field name="intensity"/>
+                        <field name="longevity"/>
+                        <field name="balance"/>
+                    </group>
+                    <field name="comment" placeholder="Commentaire..."/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_scent_evaluation" model="ir.actions.act_window">
+        <field name="name">Évaluations</field>
+        <field name="res_model">scent.evaluation</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_scent_evaluation" name="Évaluations"
+              parent="menu_scent_root" action="action_scent_evaluation"
+              sequence="30"/>
+</odoo>
