@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_scent_evaluation" model="ir.actions.report">
+        <field name="name">Rapport d'évaluation</field>
+        <field name="model">scent.evaluation</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">scent_lab.report_scent_evaluation</field>
+        <field name="report_file">scent_lab.report_scent_evaluation</field>
+        <field name="binding_model_id" ref="model_scent_evaluation"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_scent_evaluation">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>Évaluation olfactive</h2>
+                        <table class="table table-sm table-bordered mt-4">
+                            <tr><th>Parfum</th><td><span t-field="o.session_id.perfume_id.name"/></td></tr>
+                            <tr><th>Référence</th><td><span t-field="o.session_id.perfume_id.reference"/></td></tr>
+                            <tr><th>Séance</th><td><span t-field="o.session_id.name"/></td></tr>
+                            <tr><th>Date</th><td><span t-field="o.session_id.date"/></td></tr>
+                            <tr><th>Évaluateur</th><td><span t-field="o.evaluator_id.name"/></td></tr>
+                        </table>
+                        <table class="table table-sm table-bordered text-center">
+                            <thead>
+                                <tr><th>Intensité</th><th>Longévité</th><th>Équilibre</th><th>Moyenne</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span t-field="o.intensity"/> / 5</td>
+                                    <td><span t-field="o.longevity"/> / 5</td>
+                                    <td><span t-field="o.balance"/> / 5</td>
+                                    <td><strong><span t-field="o.average"/></strong></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p><strong>Décision : </strong><span t-field="o.decision"/></p>
+                        <p><strong>Commentaire : </strong><span t-field="o.comment"/></p>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

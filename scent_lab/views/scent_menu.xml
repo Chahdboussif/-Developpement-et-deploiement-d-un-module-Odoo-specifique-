@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_scent_root" name="ScentLab" sequence="10"
+              groups="scent_lab.group_scent_user"/>
+
+    <menuitem id="menu_scent_perfume" name="Parfums" parent="menu_scent_root"
+              action="action_scent_perfume" sequence="10"/>
+
+    <menuitem id="menu_scent_session" name="Séances" parent="menu_scent_root"
+              action="action_scent_session" sequence="20"/>
+
+    <menuitem id="menu_scent_evaluation" name="Évaluations" parent="menu_scent_root"
+              action="action_scent_evaluation" sequence="30"/>
+</odoo>
