@@ -10,4 +10,21 @@
         <field name="perfume_id" ref="perfume_oud_royal"/>
         <field name="responsible_id" ref="base.user_admin"/>
     </record>
+
+    <record id="evaluation_rose_noire" model="scent.evaluation">
+        <field name="session_id" ref="session_rose_noire"/>
+        <field name="evaluator_id" ref="base.user_admin"/>
+        <field name="intensity">4</field>
+        <field name="longevity">3</field>
+        <field name="balance">5</field>
+        <field name="comment">Bel équilibre, tenue correcte.</field>
+    </record>
+    <record id="evaluation_oud_royal" model="scent.evaluation">
+        <field name="session_id" ref="session_oud_royal"/>
+        <field name="evaluator_id" ref="base.user_admin"/>
+        <field name="intensity">5</field>
+        <field name="longevity">3</field>
+        <field name="balance">2</field>
+        <field name="comment">Très intense, équilibre à retravailler.</field>
+    </record>
 </odoo>

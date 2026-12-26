@@ -1,4 +1,7 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
-access_scent_perfume_user,scent.perfume.user,model_scent_perfume,base.group_user,1,1,1,1
-access_scent_session_user,scent.session.user,model_scent_session,base.group_user,1,1,1,1
-access_scent_evaluation_user,scent.evaluation.user,model_scent_evaluation,base.group_user,1,1,1,1
+access_scent_perfume_user,scent.perfume.user,model_scent_perfume,group_scent_user,1,1,1,0
+access_scent_perfume_manager,scent.perfume.manager,model_scent_perfume,group_scent_manager,1,1,1,1
+access_scent_session_user,scent.session.user,model_scent_session,group_scent_user,1,1,1,0
+access_scent_session_manager,scent.session.manager,model_scent_session,group_scent_manager,1,1,1,1
+access_scent_evaluation_user,scent.evaluation.user,model_scent_evaluation,group_scent_user,1,1,1,0
+access_scent_evaluation_manager,scent.evaluation.manager,model_scent_evaluation,group_scent_manager,1,1,1,1
